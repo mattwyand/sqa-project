@@ -88,3 +88,7 @@ frontend/phase2/frontend
 frontend/phase3/outputs/
 # Python
 __pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/

@@ -33,10 +33,18 @@ class SystemState:
         del self.accounts[username]
         self.games_for_sale = [game for game in self.games_for_sale
                                if game.seller_username != username]
-        # TODO (Phase 5): decide whether a deleted user's owned games should also be
-        # removed from the games collection; for now they are kept.
+        # Team decision (Phase 5): the deleted user's owned games stay in the games
+        # collection as a record of past purchases. The requirements only say to cancel
+        # the user's games for sale.
 
     # ---- Games for sale ----
+
+    def find_game_for_sale(self, game_name):
+        """Return the GameForSale named 'game_name', or None if no one is selling it."""
+        for game in self.games_for_sale:
+            if game.game_name == game_name:
+                return game
+        return None
 
     def add_game_for_sale(self, game_name, seller_username, price):
         """Put a new game up for sale."""
@@ -47,3 +55,8 @@ class SystemState:
     def add_owned_game(self, game_name, owner_username):
         """Record that 'owner_username' now owns 'game_name'."""
         self.owned_games.append(OwnedGame(game_name, owner_username))
+
+    def owns_game(self, owner_username, game_name):
+        """Return True if 'owner_username' already has 'game_name' in their collection."""
+        return any(owned.owner_username == owner_username and owned.game_name == game_name
+                   for owned in self.owned_games)

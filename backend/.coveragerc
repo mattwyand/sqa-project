@@ -1,0 +1,5 @@
+# Coverage settings for the Back End unit tests (pytest --cov).
+# Only the Back End's own code is measured, not the test files.
+[run]
+omit =
+    tests/*
