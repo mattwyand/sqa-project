@@ -27,7 +27,7 @@ class DataFile:
 
     def read(self, path):
         """Read every record in the file at 'path' up to the END line.
-        A line of the wrong length is a fatal error."""
+        A line of the wrong length, or a file with no END line, is a fatal error."""
         records = []
         with open(path, "r") as file:
             for line in file:
@@ -36,10 +36,17 @@ class DataFile:
                     self.logger.log_fatal_error(
                         f"line is {len(line)} characters, expected {self.LINE_LENGTH}", path)
                 if read_text_field(line, 0, self.name_width()) == END_MARKER:
-                    break
-                records.append(self.parse_line(line))
-        # TODO (Phase 5): treat a file with no END line as a fatal error.
-        return records
+                    return records
+                records.append(self.parse_checked_line(line, path))
+        self.logger.log_fatal_error("missing END line", path)
+
+    def parse_checked_line(self, line, path):
+        """Parse one line with parse_line; a field that isn't a valid number is a
+        fatal error in the file at 'path' instead of a Python crash."""
+        try:
+            return self.parse_line(line)
+        except ValueError:
+            self.logger.log_fatal_error(f"invalid numeric field in line '{line}'", path)
 
     def write(self, path, records):
         """Write every record to the file at 'path', followed by the END line."""
@@ -78,8 +85,6 @@ class UserAccountsFile(DataFile):
 
     def parse_line(self, line):
         """Return the UserAccount on this line."""
-        # TODO (Phase 5): a non-numeric credit field currently crashes instead of
-        # being logged as a fatal error.
         return UserAccount(read_text_field(line, 0, USERNAME_WIDTH),
                            read_text_field(line, self.TYPE_START, USER_TYPE_WIDTH),
                            read_money_field(line, self.CREDIT_START, CREDIT_WIDTH))
@@ -156,7 +161,7 @@ class TransactionFile:
 
     def read(self, path):
         """Return a Transaction object for every line of the file at 'path'.
-        An unknown transaction code is a fatal error."""
+        An unknown transaction code or a non-numeric amount is a fatal error."""
         transactions = []
         with open(path, "r") as file:
             for line in file:
@@ -167,5 +172,8 @@ class TransactionFile:
                 transaction_class = TRANSACTION_TYPES.get(code)
                 if transaction_class is None:
                     self.logger.log_fatal_error(f"unknown transaction code '{code}'", path)
-                transactions.append(transaction_class.from_line(line))
+                try:
+                    transactions.append(transaction_class.from_line(line))
+                except ValueError:
+                    self.logger.log_fatal_error(f"invalid numeric field in line '{line}'", path)
         return transactions

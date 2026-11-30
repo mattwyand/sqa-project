@@ -21,6 +21,9 @@ COLLECTION_LINE_LENGTH = GAME_NAME_WIDTH + 1 + USERNAME_WIDTH                   
 # Name used on the last line of every data file
 END_MARKER = "END"
 
+# Largest credit an account can hold: the most the 9-character CCCCCCCCC field fits
+MAX_CREDIT = 999999.99
+
 
 def pad_text(text, width):
     """Return 'text' left-justified and padded with spaces to 'width' characters."""

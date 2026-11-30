@@ -30,3 +30,19 @@ python main.py merged_transactions.txt old_accounts.txt old_games.txt old_collec
 ```
 
 Failed constraints and fatal errors are printed on the terminal as `ERROR: <msg>` lines.
+
+## Back End unit tests (Phase 5)
+
+`backend/tests/` holds the pytest unit tests: one file per Back End module, 109 tests,
+100% statement coverage. `DataFile.read` also has a full path-coverage suite
+(`TestDataFileReadPathCoverage` in `tests/test_data_files.py`).
+
+```bash
+cd backend
+python -m pip install pytest pytest-cov     # once
+python -m pytest                            # run all tests
+python -m pytest --cov=. --cov-report=term-missing   # with statement coverage
+```
+
+In PyCharm: open the `backend` folder, right-click `tests`, then **Run 'pytest in tests'**
+(or **Run 'pytest in tests' with Coverage**).

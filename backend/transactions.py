@@ -12,11 +12,17 @@ Line formats (fields separated by one space, widths from file_formats.py):
     04 buy:          XX game(26) seller(15) buyer(15) PPPPPP
 """
 
-from file_formats import (USERNAME_WIDTH, USER_TYPE_WIDTH, CREDIT_WIDTH,
-                          GAME_NAME_WIDTH, PRICE_WIDTH, read_text_field, read_money_field)
+from file_formats import (USERNAME_WIDTH, USER_TYPE_WIDTH, CREDIT_WIDTH, GAME_NAME_WIDTH,
+                          PRICE_WIDTH, MAX_CREDIT, read_text_field, read_money_field)
 
 # Every field starts after the 2-digit code and one space
 FIRST_FIELD_START = 3
+
+
+def exceeds_max_credit(account, amount):
+    """Return True if adding 'amount' would take 'account' above MAX_CREDIT
+    (more than the 9-character credit field can hold)."""
+    return round(account.credit + amount, 2) > MAX_CREDIT
 
 
 class Transaction:
@@ -92,11 +98,15 @@ class AddCreditTransaction(UserTransaction):
     """06 - add credit to an account. The credit field is the amount added."""
 
     def apply(self, state, logger):
-        """Add the credit to the account, if it exists."""
+        """Add the credit to the account, if it exists and stays within the maximum credit."""
         account = state.find_account(self.username)
         if account is None:
             logger.log_constraint_error(
                 f"user '{self.username}' does not exist, so credit cannot be added", self.line)
+            return
+        if exceeds_max_credit(account, self.credit):
+            logger.log_constraint_error(
+                f"user '{self.username}' would have more than the maximum credit", self.line)
             return
         account.credit += self.credit
 
@@ -122,14 +132,21 @@ class RefundTransaction(Transaction):
                    read_money_field(line, amount_start, CREDIT_WIDTH))
 
     def apply(self, state, logger):
-        """Move the amount from the seller's credit to the buyer's credit."""
+        """Move the amount from the seller's credit to the buyer's credit, if both exist,
+        the seller has enough credit and the buyer stays within the maximum credit."""
         buyer = state.find_account(self.buyer_username)
         seller = state.find_account(self.seller_username)
         if buyer is None or seller is None:
             logger.log_constraint_error("buyer or seller does not exist", self.line)
             return
-        # TODO (Phase 5): enforce "no user should ever have a negative account balance"
-        # for the seller here, as BuyGameTransaction does for the buyer.
+        if seller.credit < self.amount:
+            logger.log_constraint_error(
+                f"seller '{self.seller_username}' would have a negative balance", self.line)
+            return
+        if exceeds_max_credit(buyer, self.amount):
+            logger.log_constraint_error(
+                f"buyer '{self.buyer_username}' would have more than the maximum credit", self.line)
+            return
         seller.credit -= self.amount
         buyer.credit += self.amount
 
@@ -155,7 +172,16 @@ class SellGameTransaction(Transaction):
                    read_money_field(line, price_start, PRICE_WIDTH))
 
     def apply(self, state, logger):
-        """Add the game to the games for sale."""
+        """Add the game to the games for sale, if the seller exists and no other game
+        has the same name."""
+        if state.find_account(self.seller_username) is None:
+            logger.log_constraint_error(
+                f"seller '{self.seller_username}' does not exist", self.line)
+            return
+        if state.find_game_for_sale(self.game_name) is not None:
+            logger.log_constraint_error(
+                f"a game named '{self.game_name}' is already for sale", self.line)
+            return
         state.add_game_for_sale(self.game_name, self.seller_username, self.price)
 
 
@@ -183,15 +209,31 @@ class BuyGameTransaction(Transaction):
                    read_money_field(line, price_start, PRICE_WIDTH))
 
     def apply(self, state, logger):
-        """Move the price from buyer to seller and add the game to the buyer's collection."""
+        """Move the price from buyer to seller and add the game to the buyer's collection,
+        if the game is for sale by that seller, the buyer doesn't own it yet, the buyer
+        has enough credit and the seller stays within the maximum credit."""
         buyer = state.find_account(self.buyer_username)
         seller = state.find_account(self.seller_username)
         if buyer is None or seller is None:
             logger.log_constraint_error("buyer or seller does not exist", self.line)
             return
+        game = state.find_game_for_sale(self.game_name)
+        if game is None or game.seller_username != self.seller_username:
+            logger.log_constraint_error(
+                f"'{self.game_name}' is not for sale by '{self.seller_username}'", self.line)
+            return
+        if state.owns_game(self.buyer_username, self.game_name):
+            logger.log_constraint_error(
+                f"buyer '{self.buyer_username}' already owns '{self.game_name}'", self.line)
+            return
         if buyer.credit < self.price:
             logger.log_constraint_error(
                 f"buyer '{self.buyer_username}' would have a negative balance", self.line)
+            return
+        if exceeds_max_credit(seller, self.price):
+            logger.log_constraint_error(
+                f"seller '{self.seller_username}' would have more than the maximum credit",
+                self.line)
             return
         buyer.credit -= self.price
         seller.credit += self.price
