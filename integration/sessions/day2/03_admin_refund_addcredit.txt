@@ -1,0 +1,10 @@
+login
+admin
+refund
+bob
+carol
+20.00
+addcredit
+500
+erin
+logout

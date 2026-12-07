@@ -1,0 +1,7 @@
+login
+bob
+buy
+Dead Cells
+henry
+sell
+logout

@@ -1,0 +1,9 @@
+login
+erin
+buy
+Hollow Knight
+alice
+buy
+Celeste
+carol
+logout

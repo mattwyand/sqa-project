@@ -1,0 +1,14 @@
+06 frank           FS 000300.00
+04 Terraria                   alice           frank           009.99
+00                    000000.00
+06 grace           BS 000050.00
+04 Cuphead                    carol           grace           019.99
+00                    000000.00
+05 bob             carol           000020.00
+06 erin            FS 000500.00
+00                    000000.00
+04 Celeste                    carol           erin            020.00
+00                    000000.00
+03 Hades II                   alice           029.99
+00                    000000.00
+00                    000000.00

@@ -1,0 +1,19 @@
+Enter command:
+Enter username:
+Login successful. Welcome admin (AA).
+Enter command:
+Active accounts:
+admin - AA - 1000.00
+alice - FS - 749.99
+bob - BS - 385.00
+dave - FS - 1325.00
+erin - FS - 515.00
+frank - FS - 1275.01
+henry - SS - 0.00
+Enter command:
+Enter username:
+Enter user type:
+User ivan created.
+Enter command:
+Logout successful.
+Enter command:

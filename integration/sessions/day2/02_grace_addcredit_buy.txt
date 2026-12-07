@@ -1,0 +1,8 @@
+login
+grace
+addcredit
+50
+buy
+Cuphead
+carol
+logout

@@ -1,0 +1,28 @@
+Enter command:
+Enter username:
+Login successful. Welcome admin (AA).
+Enter command:
+Enter username:
+Enter user type:
+User frank created.
+Enter command:
+Enter username:
+Enter user type:
+User grace created.
+Enter command:
+Enter amount:
+Enter username:
+Added 100.00 credit to bob.
+Enter command:
+Active accounts:
+admin - AA - 1000.00
+alice - FS - 500.00
+bob - BS - 400.00
+carol - SS - 200.00
+dave - FS - 150.00
+erin - FS - 50.00
+frank - FS - 0.00
+grace - BS - 0.00
+Enter command:
+Logout successful.
+Enter command:

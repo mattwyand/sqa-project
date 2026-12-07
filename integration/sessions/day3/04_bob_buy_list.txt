@@ -1,0 +1,7 @@
+login
+bob
+buy
+Stardew Valley
+carol
+list
+logout

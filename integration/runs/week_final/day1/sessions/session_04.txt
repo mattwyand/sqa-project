@@ -1,0 +1,8 @@
+login
+dave
+addcredit
+200
+buy
+Hades
+alice
+logout

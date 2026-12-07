@@ -1,0 +1,7 @@
+Stardew Valley             carol           015.00
+Hades                      alice           025.00
+Celeste                    carol           020.00
+Hollow Knight              alice           015.00
+Terraria                   alice           009.99
+Cuphead                    carol           019.99
+END                                              

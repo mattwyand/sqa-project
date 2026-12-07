@@ -1,0 +1,6 @@
+login
+frank
+buy
+Hollow Knight
+alice
+logout

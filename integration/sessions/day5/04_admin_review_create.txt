@@ -1,0 +1,7 @@
+login
+admin
+listaccounts
+create
+ivan
+BS
+logout

@@ -1,0 +1,8 @@
+login
+carol
+sell
+Celeste
+sell
+Hollow Knight Silksong
+39.99
+logout

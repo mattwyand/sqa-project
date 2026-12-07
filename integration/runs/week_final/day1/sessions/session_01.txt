@@ -1,0 +1,13 @@
+login
+admin
+create
+frank
+FS
+create
+grace
+BS
+addcredit
+100
+bob
+listaccounts
+logout

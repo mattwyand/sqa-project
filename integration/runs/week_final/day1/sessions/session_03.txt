@@ -1,0 +1,8 @@
+login
+bob
+buy
+Celeste
+carol
+search
+Hol
+logout

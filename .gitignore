@@ -92,3 +92,10 @@ __pycache__/
 .coverage
 htmlcov/
 .idea/
+
+# --- Phase 6 integration ---
+# Keep the Front End terminal logs of the submitted week (the "*.out" rule above would drop them)
+!integration/runs/**/*.out
+# Extra weeks run with the default timestamped folder name are scratch runs
+integration/runs/week_2*/
+integration/test_runs/

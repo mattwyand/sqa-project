@@ -1,0 +1,8 @@
+login
+alice
+sell
+Hades II
+29.99
+search
+a
+logout

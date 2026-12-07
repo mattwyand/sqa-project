@@ -1,0 +1,8 @@
+login
+alice
+addcredit
+200
+sell
+Portal 2
+14.99
+logout
