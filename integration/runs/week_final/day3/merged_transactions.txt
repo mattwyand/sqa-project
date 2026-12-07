@@ -1,0 +1,13 @@
+02 grace           BS 000030.01
+01 henry           SS 000000.00
+00                    000000.00
+04 Hades II                   alice           dave            029.99
+06 dave            FS 001000.00
+00                    000000.00
+03 Hollow Knight Silksong     carol           039.99
+00                    000000.00
+04 Stardew Valley             carol           bob             015.00
+00                    000000.00
+04 Terraria                   alice           grace           009.99
+00                    000000.00
+00                    000000.00

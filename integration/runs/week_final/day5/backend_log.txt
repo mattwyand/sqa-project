@@ -1,0 +1,1 @@
+ERROR: Failed constraint: buyer 'erin' already owns 'Dead Cells' | transaction: 04 Dead Cells                 henry           erin            024.99

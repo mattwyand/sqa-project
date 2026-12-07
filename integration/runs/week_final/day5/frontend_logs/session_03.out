@@ -1,0 +1,24 @@
+Enter command:
+Enter username:
+Login successful. Welcome dave (FS).
+Enter command:
+Enter search query:
+Games matching "Dead":
+Dead Cells - henry - 24.99
+Users matching "Dead":
+No users found.
+Enter command:
+Games for sale:
+Hades - alice - 25.00
+Hollow Knight - alice - 15.00
+Terraria - alice - 9.99
+Hades II - alice - 29.99
+Dead Cells - henry - 24.99
+Portal 2 - alice - 14.99
+Enter command:
+Enter game name:
+Enter seller username:
+Purchase successful. Terraria bought from alice for 9.99.
+Enter command:
+Logout successful.
+Enter command:

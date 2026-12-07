@@ -1,0 +1,8 @@
+login
+admin
+delete
+grace
+create
+henry
+SS
+logout

@@ -1,0 +1,9 @@
+login
+alice
+buy
+Stardew Valley
+carol
+sell
+Terraria
+9.99
+logout

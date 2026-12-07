@@ -1,0 +1,9 @@
+admin           AA 001000.00
+alice           FS 000525.00
+bob             BS 000380.00
+carol           SS 000235.00
+dave            FS 000325.00
+erin            FS 000035.00
+frank           FS 000000.00
+grace           BS 000000.00
+END                         

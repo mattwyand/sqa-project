@@ -1,0 +1,7 @@
+login
+carol
+sell
+Cuphead
+19.99
+list
+logout

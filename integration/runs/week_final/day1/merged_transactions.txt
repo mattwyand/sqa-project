@@ -1,0 +1,18 @@
+01 frank           FS 000000.00
+01 grace           BS 000000.00
+06 bob             BS 000100.00
+00                    000000.00
+04 Stardew Valley             carol           alice           015.00
+03 Terraria                   alice           009.99
+00                    000000.00
+04 Celeste                    carol           bob             020.00
+00                    000000.00
+06 dave            FS 000200.00
+04 Hades                      alice           dave            025.00
+00                    000000.00
+03 Cuphead                    carol           019.99
+00                    000000.00
+04 Hollow Knight              alice           erin            015.00
+00                    000000.00
+00                    000000.00
+00                    000000.00

@@ -1,0 +1,12 @@
+login
+admin
+delete
+carol
+addcredit
+1000
+frank
+refund
+dave
+alice
+29.99
+logout

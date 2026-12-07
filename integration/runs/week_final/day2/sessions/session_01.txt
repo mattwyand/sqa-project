@@ -1,0 +1,8 @@
+login
+frank
+addcredit
+300
+buy
+Terraria
+alice
+logout

@@ -1,0 +1,10 @@
+login
+dave
+buy
+Hades II
+alice
+addcredit
+1000
+addcredit
+1
+logout

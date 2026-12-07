@@ -1,0 +1,7 @@
+login
+henry
+sell
+Dead Cells
+24.99
+buy
+logout

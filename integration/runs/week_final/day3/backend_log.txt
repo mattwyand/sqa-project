@@ -1,0 +1,1 @@
+ERROR: Failed constraint: buyer or seller does not exist | transaction: 04 Terraria                   alice           grace           009.99
